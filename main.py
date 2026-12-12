@@ -22,7 +22,14 @@ CAP = 199
 
 
 def compose() -> str:
-    """Join the rating, the night's evidence and the verdict in one line."""
+    """Join the rating, the night's evidence and the verdict in one line.
+
+    The rating is checked, not assumed: four filled stars and one
+    empty one, because a five-star packet would have nothing to
+    negotiate with and a three-star packet would not book Thursday.
+    """
+    if STARS.count("★") != 4 or STARS.count("☆") != 1:
+        raise ValueError("the rating must read four stars, one withheld")
     line = f"{STARS} {EVIDENCE} {VERDICT}"
     if "\n" in line or not line.strip():
         raise ValueError("the review must be a single non-empty line")
